@@ -73,7 +73,7 @@ runs:
       if: ${{ runner.os != 'Windows' }}
       uses: ruby/setup-ruby@b3aaceaef7e0ee231b499e7b5f49c03fc1d32199 # v1.338.0
       with:
-        ruby-version: "3.4.12"
+        ruby-version: "3.4.13"
         bundler: Gemfile.lock
         bundler-cache: true
     - name: Set up Node.js
