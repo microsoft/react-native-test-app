@@ -617,12 +617,19 @@ jobs:
           yarn build:windows
         working-directory: template-example
       - name: Generate Visual Studio solution
+        # Use Yarn to run the local CLI until npx resolves Windows shims correctly:
+        # https://github.com/npm/cli/issues/10344
         run: |
-          yarn install-windows-test-app --msbuildprops WindowsTargetPlatformVersion=$env:WindowsTargetPlatformVersion
+          yarn install-windows-test-app --msbuildprops "WindowsTargetPlatformVersion=$env:WindowsTargetPlatformVersion,CodegenCommand=yarn rnc-cli codegen-windows"
         working-directory: template-example
       - name: Determine whether the Windows app needs to be built
         id: affected
         uses: ./.github/actions/affected
+      - name: Test Windows codegen without a full build
+        if: ${{ steps.affected.outputs.windows == '' }}
+        run: |
+          MSBuild windows/TemplateExample.sln -target:ReactApp:CodegenWindows -property:Platform=x64 -bl:windows/codegen.binlog
+        working-directory: template-example
       - name: Build
         id: build
         if: ${{ steps.affected.outputs.windows != '' }}
