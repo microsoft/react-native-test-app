@@ -28,7 +28,29 @@ runs:
         path: ${{ inputs.working-directory }}/${{ inputs.project-directory }}/Pods
         key: ${{ runner.os }}-${{ inputs.cache-key-prefix }}-${{ hashFiles(steps.find-lockfile.outputs.path) }}
     - name: Install Pods
+      env:
+        PROJECT_DIRECTORY: ${{ inputs.project-directory }}
       run: |
-        pod install --project-directory=${{ inputs.project-directory }}
+        if [[ "$GITHUB_EVENT_NAME" != schedule || "$PROJECT_DIRECTORY" != ios ]]; then
+          exec pod install --project-directory="$PROJECT_DIRECTORY"
+        fi
+
+        # Nightly ReactNativeDependencies downloads sometimes end mid-transfer.
+        log=$(mktemp)
+        trap 'rm -f "$log"' EXIT
+        for attempt in 1 2 3; do
+          if pod install --project-directory="$PROJECT_DIRECTORY" 2>&1 | tee "$log"; then
+            break
+          else
+            status=$?
+          fi
+          if [[ "$attempt" == 3 ]] ||
+             ! grep -Fq '[ReactNativeDependencies] Failed to download' "$log" ||
+             ! grep -Eq 'curl: \((18|28|56|92)\)' "$log"; then
+            exit "$status"
+          fi
+          echo "::warning::Retrying interrupted ReactNativeDependencies download"
+          sleep "$((attempt * 5))"
+        done
       shell: bash
       working-directory: ${{ inputs.working-directory }}
