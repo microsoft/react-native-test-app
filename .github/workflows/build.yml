@@ -613,6 +613,9 @@ jobs:
             runner: windows-2025-vs2026
             vs: "18.0"
     runs-on: ${{ matrix.runner }}
+    defaults:
+      run:
+        shell: pwsh
     env:
       VisualStudioVersion: ${{ matrix.vs }}
     if: ${{ github.event_name != 'schedule' }}
@@ -637,7 +640,6 @@ jobs:
       - name: Generate Visual Studio solution
         run: |
           yarn install-windows-test-app --msbuildprops WindowsTargetPlatformVersion=$env:WindowsTargetPlatformVersion
-        shell: pwsh
         working-directory: template-example
       - name: Determine whether the Windows app needs to be built
         id: affected
