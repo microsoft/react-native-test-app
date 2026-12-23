@@ -24,6 +24,11 @@ describe("getPlatformPackage()", () => {
       deepEqual(pkg, { [macosName]: "^0.81.0" });
     }
 
+    for (const targetVersion of ["0.83", "0.83.10", "^0.83.0"]) {
+      const pkg = getPlatformPackage("macos", targetVersion);
+      deepEqual(pkg, { [macosName]: "^0.83.0" });
+    }
+
     equal(warnMock.mock.calls.length, 0);
   });
 
@@ -46,7 +51,7 @@ describe("getPlatformPackage()", () => {
   it("returns `undefined` when target version is outside range", (t) => {
     const warnMock = t.mock.method(console, "warn", () => null);
 
-    const versions = ["0.75", "9999.0"];
+    const versions = ["0.75", "0.82", "0.83.9", "0.83.11", "0.84", "9999.0"];
     for (const targetVersion of versions) {
       const pkg = getPlatformPackage("macos", targetVersion);
       equal(pkg, undefined);
