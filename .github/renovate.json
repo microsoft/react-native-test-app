@@ -8,6 +8,14 @@
       "matchPackageNames": ["@react-native-community/cli**"]
     },
     {
+      "matchFileNames": [
+        "packages/app/package.json",
+        "packages/app/example/package.json"
+      ],
+      "matchPackageNames": ["@react-native-community/cli**"],
+      "allowedVersions": "^21.1.2"
+    },
+    {
       "groupName": "@rnx-kit",
       "matchSourceUrls": ["https://github.com/microsoft/rnx-kit"]
     },
@@ -23,7 +31,7 @@
     },
     {
       "groupName": "Metro",
-      "allowedVersions": "^0.84.0",
+      "allowedVersions": "^0.88.0",
       "matchSourceUrls": ["https://github.com/react/metro{/,}**"]
     },
     {
@@ -49,7 +57,7 @@
         "@react-native/**",
         "react-native"
       ],
-      "allowedVersions": "^0.88.0"
+      "allowedVersions": "^0.89.0"
     },
     {
       "matchFileNames": ["packages/example-macos/package.json"],
