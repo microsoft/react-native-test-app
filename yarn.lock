@@ -407,7 +407,7 @@ __metadata:
   dependencies:
     "@babel/types": "npm:^7.29.20"
   bin:
-    parser: ./bin/babel-parser.js
+    parser: bin/babel-parser.js
   checksum: 10c0/b5674dab62d492f9abc8dc39d077f51178642f6f90cbdbbec6069a99759d1f75936f5a6c5372bbf23a9dec6e84e3372a9e307c2233965d51ee0a5ed195e32131
   languageName: node
   linkType: hard
@@ -11236,7 +11236,7 @@ __metadata:
     source-map: "npm:^0.5.6"
     vlq: "npm:^1.0.0"
   bin:
-    metro-symbolicate: ./src/index.js
+    metro-symbolicate: src/index.js
   checksum: 10c0/9aac301eb2a45a1d129c98818ea82940a28ad8a2f3b08bbe8a924bff958742831e9a75ea5f4091891718f0bc1515cbba63662eb9fcf0c98115a46fc823f741c9
   languageName: node
   linkType: hard
