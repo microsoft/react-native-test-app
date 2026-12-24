@@ -1,24 +1,24 @@
-*                    @JasonVMo @tido64
+*                    @JasonVMo @tido64 @microsoft/react-native-windows-write
 
 # Android
-*.gradle             @JasonVMo @tido64
-android/             @JasonVMo @tido64
+*.gradle             @JasonVMo @tido64 @microsoft/react-native-windows-write
+android/             @JasonVMo @tido64 @microsoft/react-native-windows-write
 
 # iOS
-*.podspec            @JasonVMo @Saadnajmi @tido64
-*.rb                 @JasonVMo @Saadnajmi @tido64
-ios/                 @JasonVMo @Saadnajmi @tido64
+*.podspec            @JasonVMo @Saadnajmi @tido64 @microsoft/react-native-windows-write
+*.rb                 @JasonVMo @Saadnajmi @tido64 @microsoft/react-native-windows-write
+ios/                 @JasonVMo @Saadnajmi @tido64 @microsoft/react-native-windows-write
 
 # macOS
-macos/               @JasonVMo @Saadnajmi @tido64
+macos/               @JasonVMo @Saadnajmi @tido64 @microsoft/react-native-windows-write
 
 # visionOS
-visionOS/            @JasonVMo @Saadnajmi @tido64
+visionOS/            @JasonVMo @Saadnajmi @tido64 @microsoft/react-native-windows-write
 
 # Windows
-windows/             @acoates-ms @JasonVMo @tido64
+windows/             @acoates-ms @JasonVMo @tido64 @microsoft/react-native-windows-write
 
 # Miscellaneous
-/CODE_OF_CONDUCT.md  @microsoft/react-native-sdk-admins
-/LICENSE             @microsoft/react-native-sdk-admins
-/SECURITY.md         @microsoft/react-native-sdk-admins
+/CODE_OF_CONDUCT.md  @microsoft/react-native-sdk-admins @microsoft/react-native-windows-write
+/LICENSE             @microsoft/react-native-sdk-admins @microsoft/react-native-windows-write
+/SECURITY.md         @microsoft/react-native-sdk-admins @microsoft/react-native-windows-write
