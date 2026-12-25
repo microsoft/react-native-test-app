@@ -22,7 +22,7 @@ export function podfile(name, prefix, targetVersion) {
   /** @type {Record<typeof prefix, number>} */
   const newArchMatrix = {
     "": v(0, 76, 0),
-    "macos/": v(1000, 0, 0),
+    "macos/": v(0, 83, 0),
     "visionos/": v(0, 76, 0),
   };
   const newArchEnabled = targetVersion >= newArchMatrix[prefix];

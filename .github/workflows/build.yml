@@ -410,7 +410,7 @@ jobs:
       - name: Initialize test app
         uses: ./.github/actions/init-test-app
         with:
-          arguments: --version 0.81 -p macos
+          arguments: --version 0.83.10 -p macos
       - name: Bundle JavaScript
         run: |
           yarn build:macos
@@ -421,9 +421,6 @@ jobs:
       - name: Install Pods
         if: ${{ steps.affected.outputs.macos != '' }}
         run: |
-          # TODO: Disable Hermes while build issues are being resolved
-          # https://github.com/microsoft/react-native-macos/issues/2499
-          sed -i '' 's/:hermes_enabled => true/:hermes_enabled => false/' macos/Podfile
           pod install --project-directory=macos
         working-directory: template-example
       - name: Build

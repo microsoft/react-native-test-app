@@ -193,6 +193,15 @@ export function getPlatformPackage(platform, targetVersion) {
     return undefined;
   }
 
+  if (
+    platform === "macos" &&
+    semverSatisfies(v.version, "0.83") &&
+    !semverSatisfies("0.83.10", targetVersion)
+  ) {
+    warn("react-native-macos@0.83 requires react-native@0.83.10");
+    return undefined;
+  }
+
   return { [packageName]: `^${v.major}.${v.minor}.0` };
 }
 
