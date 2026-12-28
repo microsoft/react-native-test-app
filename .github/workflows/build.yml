@@ -202,6 +202,29 @@ jobs:
           ../../../scripts/xcodebuild.sh ios/Example.xcworkspace test-without-building
         working-directory: packages/app/example
     timeout-minutes: 60
+  template-smoke:
+    name: Bundle latest Android and iOS templates
+    permissions: {}
+    runs-on: ubuntu-26.04
+    if: ${{ github.event_name == 'schedule' }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Set up toolchain
+        uses: ./.github/actions/setup-toolchain
+      - name: Initialize test app
+        id: init
+        uses: ./.github/actions/init-test-app
+        with:
+          arguments: -p android -p ios
+      - name: Bundle Android JavaScript
+        run: yarn build:android
+        working-directory: template-example
+      - name: Bundle iOS JavaScript
+        if: ${{ !cancelled() && steps.init.outcome == 'success' }}
+        run: yarn build:ios
+        working-directory: template-example
+    timeout-minutes: 15
   ios-template:
     name: "iOS [template]"
     permissions: {}
