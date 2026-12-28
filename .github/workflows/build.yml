@@ -594,9 +594,30 @@ jobs:
         working-directory: packages/example-windows/windows/ReactAppTests
     timeout-minutes: 60
   windows-template:
-    name: "Windows [template]"
+    name: ${{ matrix.name }}
     permissions: {}
-    runs-on: windows-2022
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: "Windows [template]"
+            version: 0.83.0
+            runner: windows-2022
+            vs: "17.0"
+          - name: "Windows [template] (0.84)"
+            version: 0.84.1
+            runner: windows-2025-vs2026
+            vs: "18.0"
+          - name: "Windows [template] (0.85)"
+            version: 0.85.3
+            runner: windows-2025-vs2026
+            vs: "18.0"
+    runs-on: ${{ matrix.runner }}
+    defaults:
+      run:
+        shell: pwsh
+    env:
+      VisualStudioVersion: ${{ matrix.vs }}
     if: ${{ github.event_name != 'schedule' }}
     steps:
       - name: Checkout
@@ -611,7 +632,7 @@ jobs:
       - name: Initialize test app
         uses: ./.github/actions/init-test-app
         with:
-          arguments: -p windows --version 0.83.0
+          arguments: -p windows --version ${{ matrix.version }}
       - name: Bundle JavaScript
         run: |
           yarn build:windows
@@ -633,7 +654,7 @@ jobs:
         if: failure()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: windows-template-msbuild.binlog
+          name: windows-template-${{ matrix.version }}-msbuild.binlog
           path: template-example/windows/*.binlog
           retention-days: 14
           overwrite: true

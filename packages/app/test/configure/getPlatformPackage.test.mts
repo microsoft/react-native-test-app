@@ -40,6 +40,13 @@ describe("getPlatformPackage()", () => {
       deepEqual(pkg, { [windowsName]: "^0.81.0" });
     }
 
+    deepEqual(getPlatformPackage("windows", "0.84.1"), {
+      [windowsName]: "^0.84.0",
+    });
+    deepEqual(getPlatformPackage("windows", "0.85.3"), {
+      [windowsName]: "^0.85.0",
+    });
+
     equal(warnMock.mock.calls.length, 0);
   });
 
