@@ -1,5 +1,5 @@
 const { makeMetroConfig } = require("@rnx-kit/metro-config");
-module.exports = makeMetroConfig({
+const config = makeMetroConfig({
   transformer: {
     getTransformOptions: async () => ({
       transform: {
@@ -9,3 +9,11 @@ module.exports = makeMetroConfig({
     }),
   },
 });
+
+// Metro 0.88 uses virtual runtime modules. Older @rnx-kit/metro-config
+// versions add the empty module's directory even when it isn't a path.
+config.watchFolders = config.watchFolders.filter(
+  (folder) => !folder.startsWith("metro:")
+);
+
+module.exports = config;
