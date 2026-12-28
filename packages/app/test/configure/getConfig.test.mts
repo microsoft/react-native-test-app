@@ -1,4 +1,4 @@
-import { deepEqual, ok } from "node:assert/strict";
+import { deepEqual, match, ok } from "node:assert/strict";
 import * as path from "node:path";
 import { describe, it } from "node:test";
 import { getTemplate as getAndroidTemplate } from "../../android/template.config.mjs";
@@ -131,6 +131,14 @@ describe("getConfig()", () => {
       "Test.xcodeproj",
       "Test.xcworkspace",
     ]);
+  });
+
+  it("enables Fabric for macOS starting with 0.83", () => {
+    const legacy = getConfig(mockParams({ targetVersion: "0.81" }), "macos");
+    const current = getConfig(mockParams({ targetVersion: "0.83" }), "macos");
+
+    match(String(legacy.files["Podfile"]), /:fabric_enabled => false/);
+    match(String(current.files["Podfile"]), /:fabric_enabled => true/);
   });
 
   it("returns Windows specific scripts and additional files", () => {
