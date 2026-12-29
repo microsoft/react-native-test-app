@@ -1738,12 +1738,12 @@ __metadata:
   linkType: hard
 
 "@expo/config-plugins@npm:^58.0.0":
-  version: 58.0.13
-  resolution: "@expo/config-plugins@npm:58.0.13"
+  version: 58.0.15
+  resolution: "@expo/config-plugins@npm:58.0.15"
   dependencies:
     "@expo/config-types": "npm:^58.0.3"
     "@expo/json-file": "npm:~11.2.1"
-    "@expo/plist": "npm:^0.10.2"
+    "@expo/plist": "npm:^0.10.3"
     "@expo/require-utils": "npm:^58.0.6"
     "@expo/sdk-runtime-versions": "npm:^1.0.1"
     chalk: "npm:^4.1.2"
@@ -1753,7 +1753,7 @@ __metadata:
     tinyglobby: "npm:^0.2.15"
     xcode: "npm:^4.0.0"
     xml2js: "npm:0.6.0"
-  checksum: 10c0/1021d6871cffe409cbaf3391eecae2d83a27bfc83dc7ea08c0b4ab264ab504e0ee5374d52c07395786240d2c68f544da178fc5971fe9e34ed3f9ab69dc4449eb
+  checksum: 10c0/6f9022ab4330a460a875617fe6303e78b5e33728f6ce4f4a5bbfd9610b4b52cb3ed2964b1ded75fcb2ffea139a6f8a5655e568209f69e6f0364a96df314dfa61
   languageName: node
   linkType: hard
 
@@ -1774,13 +1774,13 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@expo/plist@npm:^0.10.2":
-  version: 0.10.2
-  resolution: "@expo/plist@npm:0.10.2"
+"@expo/plist@npm:^0.10.3":
+  version: 0.10.3
+  resolution: "@expo/plist@npm:0.10.3"
   dependencies:
     "@xmldom/xmldom": "npm:^0.8.8"
     xmlbuilder: "npm:^15.1.1"
-  checksum: 10c0/30eb6093bf59e7e69eb1227112d9b84ce712305cb3436b5e8794963005dce77d9489f94c7d689a3ff9f2b07c23fd41d7aacf09448a9ad3ad7b37f997479a3afe
+  checksum: 10c0/2703e4ed781a8324dc56277cdb213827ad783b40ffea83425022ad7af80b61f63da5055cad01f2245397c33347006835e628ed304a2684ff911d5106711f7154
   languageName: node
   linkType: hard
 
