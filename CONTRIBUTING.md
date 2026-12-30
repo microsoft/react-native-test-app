@@ -342,6 +342,26 @@ files under [`scripts/docs/`][].
 When making changes to docs, also ensure that `schema.json` gets updated by
 running `node --run generate:schema`.
 
+## Preparing an npm Release
+
+From the repository root, with full Git history and tags, run:
+
+```sh
+node --run prepare-release -- ./release-output
+```
+
+Choose a new output directory. If Nx finds no releasable changes since the
+last version tag, the command succeeds without creating it. Otherwise it packs
+`packages/app` from `HEAD` in a temporary directory and produces:
+
+- `NpmPackedTarballs/`: the versioned npm tarball.
+- `ReleaseMetadata/`: `release-notes.md` and `release.json` with the package
+  name, version, previous tag, source SHA, filename, and npm integrity.
+
+This command does not publish, create a tag or GitHub Release, or update the
+checked-in package version. Run `node --test scripts/prepare-release.test.ts`
+to exercise the release scenarios in a temporary repository.
+
 ## Release Announcements
 
 We tend to announce minor releases, and releases that add support for new React

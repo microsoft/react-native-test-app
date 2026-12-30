@@ -29,6 +29,7 @@
     "lint:kt": "ktlint --relative 'packages/app/android/app/src/**/*.kt'",
     "lint:rb": "bundle exec rubocop packages/app",
     "lint:swift": "swiftlint",
+    "prepare-release": "node scripts/prepare-release.ts",
     "release-notes": "node scripts/release-notes.ts",
     "rnx-align-deps": "rnx-align-deps --exclude-packages @microsoft/root,@rnx-kit/react-native-template-web,react-native-test-app",
     "show-affected": "node scripts/affected.ts"
