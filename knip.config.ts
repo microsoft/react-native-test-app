@@ -26,7 +26,7 @@ export default {
   metro: false,
   workspaces: {
     ".": {
-      entry: ["scripts/*.ts"],
+      entry: ["scripts/*.ts", "scripts/align-deps-0.89.cjs"],
       ignoreDependencies: ["@nx/js", "@yarnpkg/*"],
     },
     "packages/app": {
