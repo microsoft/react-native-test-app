@@ -84,6 +84,10 @@
       }
     ],
     "alignDeps": {
+      "presets": [
+        "../../../scripts/align-deps-0.89.cjs",
+        "microsoft/react-native"
+      ],
       "requirements": [
         "react-native@0.89"
       ],
