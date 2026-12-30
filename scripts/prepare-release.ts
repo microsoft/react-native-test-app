@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { execFileSync } from "node:child_process";
+import { execFileSync, execSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import * as fs from "node:fs";
 import * as path from "node:path";
@@ -20,8 +20,34 @@ function pack(dir: string, sha: string, version: string) {
   const archive = path.join(dir, "app.tar");
   const cwd = path.join(dir, "app");
   fs.mkdirSync(cwd);
-  execFileSync("git", ["archive", "-o", archive, `${sha}:packages/app`]);
-  execFileSync("tar", ["-xf", archive, "-C", cwd]);
+  // Keep root .gitattributes (notably CRLF for *.bat) and use the same
+  // default line endings as the Linux publisher regardless of local Git settings.
+  execFileSync("git", [
+    "-c",
+    "core.autocrlf=false",
+    "-c",
+    "core.eol=lf",
+    "archive",
+    "-o",
+    archive,
+    sha,
+    "packages/app",
+  ]);
+  // npm omits symlinks. Don't require privileges to extract them on Windows.
+  const links = execFileSync("git", ["ls-tree", "-rz", sha, "packages/app"], {
+    encoding: "utf-8",
+  })
+    .split("\0")
+    .filter((entry) => entry.startsWith("120000 "))
+    .map((entry) => `--exclude=${entry.slice(entry.indexOf("\t") + 1)}`);
+  execFileSync("tar", [
+    "-xf",
+    archive,
+    "-C",
+    cwd,
+    "--strip-components=2",
+    ...links,
+  ]);
 
   const manifest = path.join(cwd, "package.json");
   const pkg = JSON.parse(fs.readFileSync(manifest, "utf-8"));
@@ -30,9 +56,8 @@ function pack(dir: string, sha: string, version: string) {
 
   const tarballs = path.join(dir, "output", "NpmPackedTarballs");
   fs.mkdirSync(tarballs, { recursive: true });
-  const stdout = execFileSync(
-    "npm",
-    ["pack", "--json", "--pack-destination", tarballs],
+  const stdout = execSync(
+    "npm pack --json --pack-destination ../output/NpmPackedTarballs",
     { cwd, encoding: "utf-8" }
   );
   // npm 12 keys results by package name rather than array index.

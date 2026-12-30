@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { execFileSync } from "node:child_process";
+import { execFileSync, execSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import * as fs from "node:fs";
 import * as os from "node:os";
@@ -7,7 +7,7 @@ import * as path from "node:path";
 import { test } from "node:test";
 
 test("prepare an npm release from conventional commits", async (t) => {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "rnta-release-"));
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "rnta release-"));
   t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
   const cwd = path.join(dir, "repo");
   const script = path.resolve(import.meta.dirname, "prepare-release.ts");
@@ -48,17 +48,17 @@ test("prepare an npm release from conventional commits", async (t) => {
   git("add", "-f", ".");
   git("commit", "-qm", "chore: baseline");
   git("tag", "1.2.3");
-  fs.symlinkSync(path.resolve("node_modules"), path.join(dir, "node_modules"));
+  fs.symlinkSync(
+    path.resolve("node_modules"),
+    path.join(dir, "node_modules"),
+    "junction"
+  );
 
   // Compare the staged archive against the normal in-workspace npm pack.
-  const original = execFileSync(
-    "npm",
-    ["pack", "--silent", "--pack-destination", dir],
-    {
-      cwd: app,
-      encoding: "utf-8",
-    }
-  );
+  const original = execSync("npm pack --silent --pack-destination ../../..", {
+    cwd: app,
+    encoding: "utf-8",
+  });
   const expectedFiles = filesIn(path.join(dir, original.trim()));
 
   for (const [message, version] of [
@@ -68,6 +68,9 @@ test("prepare an npm release from conventional commits", async (t) => {
     ["feat!: remove a platform", "2.0.0"],
   ] as const) {
     await t.test(message, () => {
+      // Exercise both Git for Windows defaults and explicit native CRLF.
+      git("config", "core.autocrlf", String(version === "1.3.0"));
+      git("config", "core.eol", version === "2.0.0" ? "crlf" : "lf");
       fs.appendFileSync(path.join(app, "README.md"), `\n${message}\n`);
       git("commit", "-qam", message);
       const sha = git("rev-parse", "HEAD");
@@ -109,6 +112,17 @@ test("prepare an npm release from conventional commits", async (t) => {
       );
       assert(notes.includes(message.split(": ")[1]));
       assert.deepEqual(filesIn(file), expectedFiles);
+      for (const [wrapper, eol] of [
+        ["gradlew", "\n"],
+        ["gradlew.bat", "\r\n"],
+      ]) {
+        const contents = execFileSync(
+          "tar",
+          ["-xOf", file, `package/example/android/${wrapper}`],
+          { encoding: "utf-8" }
+        );
+        assert.equal(contents, contents.replaceAll(/\r?\n/g, eol), wrapper);
+      }
     });
   }
 
