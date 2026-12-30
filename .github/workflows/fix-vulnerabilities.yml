@@ -29,7 +29,7 @@ jobs:
           filter: blob:none
           persist-credentials: false
       - name: Fix vulnerabilities
-        uses: microsoft/rnx-kit/.github/actions/fix-vulnerabilities@f7e952835ceb0d5d3c6f2d9f53c26c923bec97e3
+        uses: microsoft/rnx-kit/.github/actions/fix-vulnerabilities@5e0b38833f2cc1c0c30e0198513565b634702435
         with:
           projects: "."
           # Scheduled runs have no inputs
